@@ -272,6 +272,12 @@ export async function getCurrentWeather(
   }
 }
 
+export function cancelActiveSearch(): void {
+  ++activeSearchId
+  activeSearchController?.abort()
+  activeSearchController = null
+}
+
 export async function searchWeather(
   city: string,
 ): Promise<WeatherSearchResult | null> {

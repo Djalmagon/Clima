@@ -1,5 +1,5 @@
 import './style.css'
-import { searchWeather } from './services/open-meteo'
+import { cancelActiveSearch, searchWeather } from './services/open-meteo'
 import type { WeatherSearchResult } from './types/weather'
 import {
   getWeatherDescription,
@@ -9,7 +9,7 @@ import {
 const app = document.querySelector<HTMLDivElement>('#app')
 
 if (!app) {
-  throw new Error('Elemento principal da aplicacao nao encontrado.')
+  throw new Error('Elemento principal da aplicação não encontrado.')
 }
 
 app.setAttribute('aria-label', 'Busca Clima')
@@ -26,6 +26,7 @@ app.innerHTML = `
           autocomplete="off"
           aria-describedby="search-message"
         />
+        <span id="search-message" class="sr-only"></span>
         <button class="search-button" type="submit" aria-label="Buscar clima">
           <svg aria-hidden="true" viewBox="0 0 24 24">
             <circle cx="11" cy="11" r="6"></circle>
@@ -48,6 +49,7 @@ const form = app.querySelector<HTMLFormElement>('.search-form')
 const input = app.querySelector<HTMLInputElement>('#city-search')
 const button = app.querySelector<HTMLButtonElement>('.search-button')
 const state = app.querySelector<HTMLElement>('#weather-state')
+const searchMessage = app.querySelector<HTMLElement>('#search-message')
 
 let latestSearch = 0
 
@@ -90,14 +92,16 @@ function formatDate(time: string): string {
   const datePart = time.split('T')[0]
   const date = new Date(`${datePart}T12:00:00`)
   if (Number.isNaN(date.getTime())) {
-    return 'Data nao informada'
+    return 'Data não informada'
   }
 
-  return new Intl.DateTimeFormat('pt-BR', {
+  const formatted = new Intl.DateTimeFormat('pt-BR', {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
   }).format(date)
+
+  return formatted.charAt(0).toUpperCase() + formatted.slice(1)
 }
 
 function formatLocalTime(time: string): string | null {
@@ -117,10 +121,12 @@ function formatWithUnit(
   value: number,
   unit: string,
 ): string {
-  const formatted = Number.isInteger(value)
-    ? String(value)
-    : String(Number(value.toFixed(1)))
-  return unit ? `${formatted}${unit}` : formatted
+  const formatted = new Intl.NumberFormat('pt-BR', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 1,
+  }).format(value)
+  const normalizedUnit = unit.trim()
+  return normalizedUnit ? `${formatted} ${normalizedUnit}` : formatted
 }
 
 function weatherIcon(code: number, isDay: boolean): string {
@@ -194,7 +200,7 @@ function renderResult(result: WeatherSearchResult): string {
     Number.isFinite(weather.precipitation) &&
     weather.precipitation >= 0
       ? detailCard(
-          'Precipitacao atual',
+          'Precipitação atual',
           formatWithUnit(
             weather.precipitation,
             unitFor(weather, 'precipitation', 'mm'),
@@ -213,7 +219,7 @@ function renderResult(result: WeatherSearchResult): string {
         <p class="day-period">${weather.isDay ? 'Dia' : 'Noite'}</p>
         <p class="weather-description">${escapeHtml(description)}</p>
         ${localTime
-          ? `<p class="local-time"><span>Horario local</span>${escapeHtml(localTime)}</p>`
+          ? `<p class="local-time"><span>Horário local</span>${escapeHtml(localTime)}</p>`
           : ''}
         <p class="rain-chance">Chance de chuva <strong>${escapeHtml(formatWithUnit(weather.precipitationProbability, precipitationUnit))}</strong></p>
       </aside>
@@ -227,12 +233,12 @@ function renderResult(result: WeatherSearchResult): string {
             '💧',
           )}
           ${detailCard(
-            'Sensacao termica',
+            'Sensação térmica',
             formatWithUnit(weather.apparentTemperature, apparentUnit),
             '🌡',
           )}
           ${detailCard(
-            'Probabilidade de precipitacao',
+            'Probabilidade de precipitação',
             formatWithUnit(weather.precipitationProbability, precipitationUnit),
             '☔',
           )}
@@ -242,8 +248,11 @@ function renderResult(result: WeatherSearchResult): string {
             '↗',
           )}
           ${detailCard(
-            'Direcao do vento',
-            `${String(Number(weather.windDirection.toFixed(1))).replace(/\.0$/, '')}${directionUnit} ${direction}`,
+            'Direção do vento',
+            `${new Intl.NumberFormat('pt-BR', {
+              minimumFractionDigits: 0,
+              maximumFractionDigits: 1,
+            }).format(weather.windDirection)}${directionUnit} ${direction}`,
             '🧭',
           )}
           ${precipitationCard}
@@ -261,6 +270,7 @@ async function executeSearch(): Promise<void> {
   const city = input.value.trim()
   if (!city) {
     ++latestSearch
+    cancelActiveSearch()
     input.value = ''
     button.disabled = false
     input.removeAttribute('aria-busy')
@@ -268,11 +278,17 @@ async function executeSearch(): Promise<void> {
       'Informe uma cidade',
       'Digite o nome de uma cidade antes de realizar a busca.',
     )
+    if (searchMessage) {
+      searchMessage.textContent = 'Digite o nome de uma cidade antes de realizar a busca.'
+    }
     input.focus()
     return
   }
 
   input.value = city
+  if (searchMessage) {
+    searchMessage.textContent = ''
+  }
   const searchId = ++latestSearch
   button.disabled = true
   input.setAttribute('aria-busy', 'true')
@@ -289,7 +305,7 @@ async function executeSearch(): Promise<void> {
   if (!result) {
     state.innerHTML = renderEmptyState(
       'Nenhuma cidade encontrada',
-      'Nao foi possivel encontrar dados para esta busca.',
+      'Não foi possível encontrar dados para esta busca.',
     )
     return
   }

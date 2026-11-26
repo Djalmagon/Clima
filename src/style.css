@@ -11,7 +11,7 @@
   --surface-bg: #f8f8fc;
   --white: #ffffff;
   --text: #1a1a2e;
-  --muted: #9a9aa8;
+  --muted: #737584;
   --accent: #4a4fd0;
   --warm: #fbbf24;
   --shadow: 0 24px 60px rgba(54, 58, 92, 0.12);
@@ -266,7 +266,6 @@ input {
 .current-date {
   color: var(--muted);
   font-size: 14px;
-  text-transform: capitalize;
 }
 
 .day-period {

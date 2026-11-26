@@ -85,7 +85,7 @@ Todas as tarefas devem seguir os requisitos do PRD. Ao concluir uma tarefa, marq
 
 ## Fase 4 - Responsividade, acessibilidade e acabamento
 
-- [ ] **Task 11 - Aplicar o visual soft UI e a responsividade**
+- [x] **Task 11 - Aplicar o visual soft UI e a responsividade**
   - Substituir completamente os estilos do template por estilos da aplicacao.
   - Declarar as cores principais em variaveis CSS dentro de `:root`.
   - Implementar fundo, container de 1100px, radius, sombras, sidebar branca, cards brancos e tipografia definida no PRD.
@@ -94,14 +94,14 @@ Todas as tarefas devem seguir os requisitos do PRD. Ao concluir uma tarefa, marq
   - Referencias no PRD: secoes 6.1, 6.3, 6.4, 6.5, 6.6 e 6.8.
   - **Criterio de aprovacao:** a aplicacao segue as cores, formas e largura especificadas; o layout funciona visualmente entre aproximadamente 320px e 1920px; em largura estreita, sidebar/conteudo e cards ficam empilhados; o container nao ultrapassa a viewport.
 
-- [ ] **Task 12 - Garantir acessibilidade e semantica**
+- [x] **Task 12 - Garantir acessibilidade e semantica**
   - Revisar botoes, label do campo, foco visivel, alternativos dos icones e contraste.
   - Garantir semantica adequada e estados com `aria-live` para loading e nenhum resultado.
   - Escrever valores meteorologicos em HTML com unidades legiveis.
   - Referencias no PRD: secoes 6.2, 6.7 e 6.9.
   - **Criterio de aprovacao:** o campo possui `<label>` associado; botao e elementos interativos sao semanticos e têm foco visivel; loading e mensagens sao anunciados; icones possuem texto alternativo ou `aria-label`; tamanhos e contrastes principais permanecem legiveis.
 
-- [ ] **Task 13 - Validacao final do fluxo e do build**
+- [x] **Task 13 - Validacao final do fluxo e do build**
   - Testar o fluxo completo com pelo menos uma cidade valida, uma cidade inexistente, entrada vazia e falha simulada da segunda requisicao.
   - Verificar dados incompletos e respostas nulas para garantir que nao aparecam como zero.
   - Executar `npm run dev` e `npm run build`.

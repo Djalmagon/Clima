@@ -31,10 +31,10 @@ const WMO_DESCRIPTIONS: Readonly<Record<number, string>> = {
 
 export function getWeatherDescription(code: number): string {
   if (!Number.isFinite(code)) {
-    return 'Condicao nao informada'
+    return 'Condição não informada'
   }
 
-  return WMO_DESCRIPTIONS[code] ?? 'Condicao nao informada'
+  return WMO_DESCRIPTIONS[code] ?? 'Condição não informada'
 }
 
 export function getWindDirection(degrees: number): string {
@@ -74,6 +74,10 @@ export function formatValueWithUnit(
     return null
   }
 
-  const formatted = Number.isInteger(value) ? String(value) : String(Number(value.toFixed(1)))
-  return unit ? `${formatted}${unit}` : formatted
+  const formatted = new Intl.NumberFormat('pt-BR', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 1,
+  }).format(value)
+  const normalizedUnit = unit?.trim()
+  return normalizedUnit ? `${formatted} ${normalizedUnit}` : formatted
 }
