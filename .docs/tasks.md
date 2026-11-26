@@ -56,27 +56,27 @@ Todas as tarefas devem seguir os requisitos do PRD. Ao concluir uma tarefa, marq
 
 ## Fase 3 - Interface
 
-- [ ] **Task 7 - Implementar o shell visual e o formulario de busca**
+- [x] **Task 7 - Implementar o shell visual e o formulario de busca**
   - Criar a estrutura central responsiva com campo de busca, botao e container principal em `main.ts`.
   - Implementar o template para os estados de inicializacao, loading, resultado e vazio/erro.
   - Remover espacos extras antes da busca e executar por clique ou Enter.
   - Referencias no PRD: secoes 3.1, 3.3, 6.1, 6.2 e 6.7.
   - **Criterio de aprovacao:** a aplicacao abre sem dados simulados e mostra o empty state inicial; o campo tem label associado, placeholder `"Buscar cidade"` e Enter dispara a busca; busca vazia mostra orientacao e nao chama o serviço; o botao fica desativado durante loading.
 
-- [ ] **Task 8 - Implementar os estados de loading e nenhum resultado**
+- [x] **Task 8 - Implementar os estados de loading e nenhum resultado**
   - Conectar o estado de interface ao resultado de `searchWeather`.
   - Mostrar um unico estado de carregamento para as duas requisicoes logicas.
   - Ocultar o estado anterior durante loading e mostrar empty state breve em ausencia de resultado ou erro.
   - Referencias no PRD: secoes 3.1, 5.4, 6.7 e 8.
   - **Criterio de aprovacao:** ao iniciar busca, o dashboard anterior deixa de ser exibido e um loading claramente identificavel aparece; geocoding inexistente ou falha da previsao usam a mesma linguagem visual de nenhum resultado; carregamento e mensagens sao anunciados por tecnologia assistiva.
 
-- [ ] **Task 9 - Renderizar a sidebar com os dados do clima**
+- [x] **Task 9 - Renderizar a sidebar com os dados do clima**
   - Renderizar temperatura, nome da cidade, codigo do pais, dia atual, dia/noite, descricao WMO, horario local e chance de chuva.
   - Usar os utilitarios WMO e selecionar visualmente o icone conforme grupo do codigo e `is_day`.
   - Referencias no PRD: secoes 3.4, 4.4, 6.3 e 8.
   - **Criterio de aprovacao:** os dados obrigatorios aparecem apos uma resposta valida; valores ausentes nao sao exibidos como zero ou texto indefinido; dia/noite e weather code correspondem aos dados recebidos; cidade preserva o nome da API e o pais usa o codigo original.
 
-- [ ] **Task 10 - Renderizar os cards de detalhes**
+- [x] **Task 10 - Renderizar os cards de detalhes**
   - Criar os cards para umidade, sensacao termica, probabilidade de precipitacao, velocidade do vento e direcao do vento.
   - Opcionalmente renderizar o card de precipitacao atual somente quando o campo estiver disponível e validado.
   - Combinar grau e sentido para direcao, por exemplo `"63° NE"`, e usar unidades da API.
