@@ -6,7 +6,7 @@ Todas as tarefas devem seguir os requisitos do PRD. Ao concluir uma tarefa, marq
 
 ## Fase 1 - Base do projeto
 
-- [ ] **Task 1 - Limpar o template Vite e preparar a estrutura**
+- [x] **Task 1 - Limpar o template Vite e preparar a estrutura**
   - Remover os componentes, imagens e estilos do template que nao sao usados pela aplicacao.
   - Criar a estrutura de arquivos recomendada pelo PRD sem implementar ainda regras de negocio:
     - `src/types/weather.ts`
@@ -16,7 +16,7 @@ Todas as tarefas devem seguir os requisitos do PRD. Ao concluir uma tarefa, marq
   - Referencias no PRD: secoes 5.1 e 7.
   - **Criterio de aprovacao:** `npm run build` continua compilando; o projeto nao importa mais arquivos de template Vite, SVGs, counter ou assets nao utilizados; os arquivos da nova arquitetura existem e o HTML base esta pronto para a aplicacao.
 
-- [ ] **Task 2 - Definir os tipos TypeScript do dominio**
+- [x] **Task 2 - Definir os tipos TypeScript do dominio**
   - Criar os tipos e interfaces usados pela aplicacao para geocoding, clima, unidades e resultado composto.
   - Cobrir os formatos recebidos das respostas da API e evitar o uso de `any`.
   - Referencias no PRD: secoes 4.1, 4.2 e 5.2.

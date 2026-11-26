@@ -1,4 +1,4 @@
-export interface GeoLocation {
+export type GeoLocation = {
   name: string
   latitude: number
   longitude: number
@@ -6,7 +6,7 @@ export interface GeoLocation {
   timezone: string
 }
 
-export interface WeatherData {
+export type WeatherData = {
   temperature: number
   relativeHumidity: number
   apparentTemperature: number
@@ -21,12 +21,12 @@ export interface WeatherData {
   elevation?: number
 }
 
-export interface WeatherSearchResult {
+export type WeatherSearchResult = {
   location: GeoLocation
   weather: WeatherData
 }
 
-export interface GeoLocationApiItem {
+export type GeoLocationApiItem = {
   name?: unknown
   latitude?: unknown
   longitude?: unknown
@@ -34,11 +34,11 @@ export interface GeoLocationApiItem {
   timezone?: unknown
 }
 
-export interface GeoLocationApiResponse {
+export type GeoLocationApiResponse = {
   results?: GeoLocationApiItem[] | null
 }
 
-export interface CurrentWeatherApi {
+export type CurrentWeatherApi = {
   time?: unknown
   temperature_2m?: unknown
   relative_humidity_2m?: unknown
@@ -51,7 +51,7 @@ export interface CurrentWeatherApi {
   precipitation?: unknown
 }
 
-export interface CurrentWeatherUnitsApi {
+export type CurrentWeatherUnitsApi = {
   time?: unknown
   temperature_2m?: unknown
   relative_humidity_2m?: unknown
@@ -64,7 +64,7 @@ export interface CurrentWeatherUnitsApi {
   precipitation?: unknown
 }
 
-export interface WeatherForecastApiResponse {
+export type WeatherForecastApiResponse = {
   current?: CurrentWeatherApi | null
   current_units?: CurrentWeatherUnitsApi | null
   elevation?: unknown
