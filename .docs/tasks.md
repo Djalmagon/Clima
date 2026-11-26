@@ -24,14 +24,14 @@ Todas as tarefas devem seguir os requisitos do PRD. Ao concluir uma tarefa, marq
 
 ## Fase 2 - Interpretacao e integracao com Open-Meteo
 
-- [ ] **Task 3 - Implementar utilitarios WMO e formatacao**
+- [x] **Task 3 - Implementar utilitarios WMO e formatacao**
   - Implementar a tabela local completa de weather codes da secao 4.4.
   - Implementar a conversao de graus em sentido cardinal e o fallback `"Condicao nao informada"` para codigos desconhecidos.
   - Incluir formatacoes auxiliares de temperatura, umidade, chuva, vento e horario somente quando necessario ao projeto.
   - Referencias no PRD: secoes 4.3 e 4.4.
   - **Criterio de aprovacao:** todos os codigos WMO listados retornam a descricao em portugues correta; codigo desconhecido retorna `"Condicao nao informada"`; uma amostra de graus retorna os sentidos esperados, como 63 graus como `"NE"`; nenhum utilitario retorna texto com unidade inventada.
 
-- [ ] **Task 4 - Implementar o geocoding do Open-Meteo**
+- [x] **Task 4 - Implementar o geocoding do Open-Meteo**
   - Criar a funcao `searchLocation(city: string)` ou equivalente no arquivo de servicos.
   - Normalizar o texto, validar parametros antes da requisicao e montar o endpoint de geocoding com os parametros `name`, `count=10`, `language=pt` e `format=json`.
   - Usar `fetch`, verificar `response.ok` e tratar respostas de rede ou payload invalido como `null`.
@@ -39,7 +39,7 @@ Todas as tarefas devem seguir os requisitos do PRD. Ao concluir uma tarefa, marq
   - Referencias no PRD: secoes 3.1, 3.2, 4.1 e 5.2.
   - **Criterio de aprovacao:** entrada vazia ou invalida nao faz requisicao; uma resposta valida usa o primeiro resultado; resultados vazios, malformados ou com latitude, longitude ou timezone invalidas retornam `null`; nenhum detalhe tecnico do erro e usado pela interface.
 
-- [ ] **Task 5 - Implementar a consulta de clima atual**
+- [x] **Task 5 - Implementar a consulta de clima atual**
   - Criar a funcao `getCurrentWeather(location: GeoLocation)` ou equivalente.
   - Montar o endpoint de previsao usando latitude, longitude e timezone, com `hourly=temperature_2m` e todos os campos obrigatorios em `current`.
   - Validar `response.ok`, `current`, `current_units` e todos os campos obrigatorios.
@@ -47,7 +47,7 @@ Todas as tarefas devem seguir os requisitos do PRD. Ao concluir uma tarefa, marq
   - Referencias no PRD: secoes 3.2, 4.2, 4.3 e 5.2.
   - **Criterio de aprovacao:** entradas invalidas nao fazem requisicao; payload incompleto retorna `null`; todos os campos obrigatorios sao validados antes do mapeamento; unidades presentes sao preservadas e nao sao criadas unidades quando os dados nao as informarem.
 
-- [ ] **Task 6 - Compor a busca completa e proteger resultados concorrentes**
+- [x] **Task 6 - Compor a busca completa e proteger resultados concorrentes**
   - Criar `searchWeather(city: string)` ou equivalente, encadeando geocoding e clima.
   - Invalidar ou cancelar a busca anterior quando uma nova busca iniciar.
   - Garantir que apenas a resposta mais recente possa ser retornada ou aplicada pela interface.
